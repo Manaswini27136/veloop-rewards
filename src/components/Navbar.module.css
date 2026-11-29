@@ -1,4 +1,5 @@
 
+/* MAIN NAVBAR */
 .navbar {
   width: 100%;
   display: flex;
@@ -33,6 +34,7 @@
   text-decoration: none;
   color: #334155;
   font-weight: 600;
+  font-size: 16px;
   transition: color 0.3s;
 }
 
@@ -42,12 +44,17 @@
 
 .loginButton {
   background: #2563eb;
-  color: white;
+  color: #ffffff;
   border: none;
   padding: 11px 24px;
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.loginButton:hover,
+.submitLogin:hover {
+  background: #1d4ed8;
 }
 
 .menuButton {
@@ -57,10 +64,94 @@
   font-size: 28px;
   cursor: pointer;
   color: #172554;
-  padding: 5px 10px;
 }
 
-/* Mobile navbar */
+/* LOGIN POPUP */
+.loginOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.loginModal {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+.loginModal h2 {
+  color: #172554;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.loginModal p {
+  text-align: center;
+  color: #64748b;
+}
+
+.loginModal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.loginModal label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.loginModal input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.loginModal input:focus {
+  border-color: #2563eb;
+}
+
+.submitLogin {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.closeLogin {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.loginNote {
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+/* MOBILE RESPONSIVE */
 @media screen and (max-width: 768px) {
   .navbar {
     padding: 14px 16px;
@@ -73,7 +164,7 @@
   }
 
   .menuButton {
-    display: flex !important;
+    display: flex;
     align-items: center;
     justify-content: center;
     order: 2;
@@ -107,5 +198,9 @@
   .links a {
     font-size: 16px;
     width: 100%;
+  }
+
+  .loginModal {
+    padding: 25px 20px;
   }
 }
