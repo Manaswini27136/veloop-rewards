@@ -1,0 +1,76 @@
+
+.section {
+  padding: 65px 6%;
+  background: #ffffff;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.heading h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #172033;
+}
+
+.heading p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.stepsContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.stepCard {
+  position: relative;
+  text-align: center;
+  background: #f8faff;
+  padding: 30px 18px;
+  border-radius: 15px;
+  border: 1px solid #e8eefc;
+  transition: transform 0.3s ease;
+}
+
+.stepCard:hover {
+  transform: translateY(-6px);
+}
+
+.number {
+  color: #2563eb;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.icon {
+  font-size: 45px;
+  margin: 18px 0;
+}
+
+.stepCard h3 {
+  color: #172033;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.stepCard p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+  .stepsContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .stepsContainer {
+    grid-template-columns: 1fr;
+  }
+}

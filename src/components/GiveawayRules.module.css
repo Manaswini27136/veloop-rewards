@@ -1,0 +1,55 @@
+
+.section {
+  padding: 65px 8%;
+  background: #f8faff;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.heading h2 {
+  color: #172554;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.heading p {
+  color: #64748b;
+}
+
+.rulesCard {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 35px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+}
+
+.rulesCard ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.rulesCard li {
+  color: #334155;
+  padding: 10px 5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 45px 5%;
+  }
+
+  .rulesCard {
+    padding: 20px;
+  }
+
+  .heading h2 {
+    font-size: 24px;
+  }
+}

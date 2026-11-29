@@ -1,0 +1,111 @@
+
+.navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 7%;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #172554;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: #2563eb;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.links a {
+  text-decoration: none;
+  color: #334155;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.links a:hover {
+  color: #2563eb;
+}
+
+.loginButton {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menuButton {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #172554;
+  padding: 5px 10px;
+}
+
+/* Mobile navbar */
+@media screen and (max-width: 768px) {
+  .navbar {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    min-height: 65px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .menuButton {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    order: 2;
+    visibility: visible;
+    flex-shrink: 0;
+  }
+
+  .loginButton {
+    display: none;
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.08);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    box-sizing: border-box;
+  }
+
+  .linksOpen {
+    display: flex;
+  }
+
+  .links a {
+    font-size: 16px;
+    width: 100%;
+  }
+}

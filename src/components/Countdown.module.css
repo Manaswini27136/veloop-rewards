@@ -1,0 +1,54 @@
+
+.section {
+  padding: 60px 20px;
+  text-align: center;
+  background: #eff6ff;
+}
+
+.section h2 {
+  color: #172554;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.section p {
+  color: #64748b;
+  margin: 12px 0 30px;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.timer div {
+  background: white;
+  padding: 20px;
+  min-width: 95px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.timer strong {
+  display: block;
+  color: #2563eb;
+  font-size: 30px;
+}
+
+.timer span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+@media (max-width: 500px) {
+  .timer {
+    gap: 10px;
+  }
+
+  .timer div {
+    min-width: 70px;
+    padding: 15px 10px;
+  }
+}

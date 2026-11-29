@@ -1,0 +1,44 @@
+
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+  color: #172033;
+}
+
+.hero-section {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero-section h1 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #172033;
+}
+
+.hero-section h2 {
+  color: #2563eb;
+  margin-top: 20px;
+}
+
+.hero-section p {
+  color: #64748b;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.explore-btn {
+  background: #2563eb;
+  color: white;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+

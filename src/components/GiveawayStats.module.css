@@ -1,0 +1,34 @@
+
+.statsSection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 40px 6%;
+  background: #ffffff;
+}
+
+.statCard {
+  text-align: center;
+  padding: 25px 15px;
+  border-radius: 12px;
+  background: #f8faff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.statCard h2 {
+  color: #2563eb;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.statCard p {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .statsSection {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
