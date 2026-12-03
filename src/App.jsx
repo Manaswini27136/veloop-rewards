@@ -12,7 +12,7 @@ import TrustSection from './components/TrustSection'
 import Countdown from './components/Countdown'
 import Footer from './components/Footer'
 import GiveawayRules from './components/GiveawayRules'
-
+import ParticipationHistory from './pages/ParticipationHistory'
 import './App.css'
 
 function Home() {
@@ -111,6 +111,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/giveaway/:id" element={<GiveawayDetail />} />
+        <Route
+          path="/my-participations"
+          element={<ParticipationHistory />}
+        />
       </Routes>
     </BrowserRouter>
   )

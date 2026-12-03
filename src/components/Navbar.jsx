@@ -1,19 +1,42 @@
 
 import { useState } from 'react'
 import styles from './Navbar.module.css'
+import { loginUser, logoutUser, getLoggedInUser } from '../services/api'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [showLogin, setShowLogin] = useState(false)
+  const [user, setUser] = useState(getLoggedInUser)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
   function closeMenu() {
     setMenuOpen(false)
   }
 
-  function handleLogin(event) {
+  async function handleLogin(event) {
     event.preventDefault()
-    alert('Demo Sign In successful! Backend authentication is not connected yet.')
-    setShowLogin(false)
+    setError('')
+    setLoading(true)
+
+    try {
+      const loggedInUser = await loginUser(email, password)
+      setUser(loggedInUser)
+      setShowLogin(false)
+      setEmail('')
+      setPassword('')
+    } catch (err) {
+      setError(err.message || 'Login failed. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  function handleLogout() {
+    logoutUser()
+    setUser(null)
   }
 
   return (
@@ -39,16 +62,31 @@ function Navbar() {
           <a href="#faq" onClick={closeMenu}>FAQ</a>
         </div>
 
-        <button
-          className={styles.loginButton}
-          onClick={() => setShowLogin(true)}
-        >
-          Sign In
-        </button>
+        {user ? (
+          <div>
+            <span>{user.name}</span>
+            <button
+              className={styles.loginButton}
+              onClick={handleLogout}
+            >
+              Sign Out
+            </button>
+          </div>
+        ) : (
+          <button
+            className={styles.loginButton}
+            onClick={() => setShowLogin(true)}
+          >
+            Sign In
+          </button>
+        )}
       </nav>
 
       {showLogin && (
-        <div className={styles.loginOverlay} onClick={() => setShowLogin(false)}>
+        <div
+          className={styles.loginOverlay}
+          onClick={() => setShowLogin(false)}
+        >
           <div
             className={styles.loginModal}
             onClick={(event) => event.stopPropagation()}
@@ -66,19 +104,33 @@ function Navbar() {
 
             <form onSubmit={handleLogin}>
               <label>Email Address</label>
-              <input type="email" placeholder="Enter your email" required />
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
 
               <label>Password</label>
-              <input type="password" placeholder="Enter your password" required />
+              <input
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
 
-              <button type="submit" className={styles.submitLogin}>
-                Sign In
+              {error && <p role="alert">{error}</p>}
+
+              <button
+                type="submit"
+                className={styles.submitLogin}
+                disabled={loading}
+              >
+                {loading ? 'Signing In...' : 'Sign In'}
               </button>
             </form>
-
-            <p className={styles.loginNote}>
-              Demo interface – authentication is not connected.
-            </p>
           </div>
         </div>
       )}

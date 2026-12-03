@@ -5,6 +5,33 @@ import PrizeClaimModal from './PrizeClaimModal'
 
 const currentUserId = 'user-001'
 
+const latestDemoWinners = [
+  {
+    id: 'demo-winner-1',
+    name: 'Aarav Sharma',
+    maskedId: 'VE•••101',
+    prize: 'iPhone 15',
+    emoji: '📱',
+    date: 'Demo Announcement'
+  },
+  {
+    id: 'demo-winner-2',
+    name: 'Priya Reddy',
+    maskedId: 'VE•••102',
+    prize: 'Apple Watch',
+    emoji: '⌚',
+    date: 'Demo Announcement'
+  },
+  {
+    id: 'demo-winner-3',
+    name: 'Rahul Kumar',
+    maskedId: 'VE•••103',
+    prize: 'Amazon Gift Voucher',
+    emoji: '🎁',
+    date: 'Demo Announcement'
+  }
+]
+
 const previousWinners = [
   {
     id: 'winner-1',
@@ -58,7 +85,7 @@ function WinnersSection() {
     EXPIRED: 'Expired'
   }
 
-  // Automatic slider
+  // Automatic previous winners slider
   useEffect(() => {
     if (activeTab !== 'previous' || isPaused || selectedWinner) {
       return
@@ -130,15 +157,45 @@ function WinnersSection() {
 
       </div>
 
-      {/* Latest Winners */}
+      {/* Latest Demo Winners */}
       {activeTab === 'latest' && (
-        <div className={styles.emptyState}>
-          <div>🏆</div>
-          <h3>No New Winners Announced Yet!</h3>
-          <p>
-            Winners will be announced after the active
-            giveaways end. Stay tuned!
-          </p>
+        <div className={styles.latestWinners}>
+
+          <div className={styles.demoNotice}>
+            <span>🏆</span>
+            <strong>Sample Winner Announcements</strong>
+            <small>Demo content for preview purposes</small>
+          </div>
+
+          <div className={styles.latestWinnerGrid}>
+            {latestDemoWinners.map(winner => (
+              <div
+                className={styles.latestWinnerCard}
+                key={winner.id}
+              >
+                <div className={styles.prizeIcon}>
+                  {winner.emoji}
+                </div>
+
+                <span className={styles.winnerBadge}>
+                  🎉 Demo Winner
+                </span>
+
+                <h3>{winner.name}</h3>
+
+                <p className={styles.winnerId}>
+                  {winner.maskedId}
+                </p>
+
+                <p>
+                  Won: <strong>{winner.prize}</strong>
+                </p>
+
+                <small>{winner.date}</small>
+              </div>
+            ))}
+          </div>
+
         </div>
       )}
 
